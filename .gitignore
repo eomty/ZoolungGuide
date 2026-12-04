@@ -3,6 +3,3 @@ dist/
 *.log
 .DS_Store
 .claude/settings.local.json
-
-# 기획 문서는 공개 저장소에 올리지 않음 (로컬에만 보관)
-docs/
