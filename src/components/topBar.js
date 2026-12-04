@@ -1,11 +1,11 @@
-// 동행 화면 상단 바: 고양이 이름 + 츄르 게이지(남은 분, 찾은 개수)
+// 상단 바: 고양이 이름 + 츄르 게이지(남은 분 또는 "멈춤", 찾은 개수)
 import { esc } from '../utils.js';
 
 /**
- * @param {{ subtitle: string, title: string, minutes: number, maxMinutes: number, found: number, total: number }} o
- * @returns {HTMLElement}
+ * @param {{ subtitle: string, title: string, minutes: number, maxMinutes: number, found: number, total: number, paused?: boolean }} o
+ * @returns {HTMLElement & { update }}
  */
-export function topBar({ subtitle, title, minutes, maxMinutes, found, total }) {
+export function topBar({ subtitle, title, minutes, maxMinutes, found, total, paused = false }) {
   const el = document.createElement('header');
   el.className = 'top-bar card';
   el.innerHTML = `
@@ -18,13 +18,16 @@ export function topBar({ subtitle, title, minutes, maxMinutes, found, total }) {
       <div class="gauge-track"><div class="gauge-fill"></div></div>
     </div>`;
 
-  // 단계 4에서 게이지가 줄어들 때 다시 부를 수 있게 갱신 함수를 붙여 둔다
-  el.update = ({ minutes: m, found: f }) => {
-    el.querySelector('.gauge-min').textContent = `${Math.max(0, Math.ceil(m))}분`;
+  // 게이지가 바뀔 때마다 부른다 (gauge.js의 onGauge)
+  el.update = ({ minutes: m, found: f, paused: p }) => {
+    const minEl = el.querySelector('.gauge-min');
+    minEl.textContent = p ? '멈춤' : `${Math.max(0, Math.ceil(m))}분`;
+    el.classList.toggle('paused', !!p);
+    el.classList.toggle('empty', !p && m <= 0);
     el.querySelector('.gauge-found').textContent = `${f}/${total}`;
     const ratio = Math.max(0, Math.min(1, m / maxMinutes));
     el.querySelector('.gauge-fill').style.width = `${ratio * 100}%`;
   };
-  el.update({ minutes, found });
+  el.update({ minutes, found, paused });
   return el;
 }

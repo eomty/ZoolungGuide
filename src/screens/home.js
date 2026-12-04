@@ -1,11 +1,14 @@
 // 화면 3: 동행 메인 (카메라 배경 + 고양이 + 말풍선 + 츄르 게이지 + 길 안내)
-// 체크포인트 버튼은 QR 읽기 화면을 연다. 나머지 버튼은 아직 자리만 있다 ("준비 중").
+// 체크포인트 버튼은 QR 읽기 화면, 빠른 버튼은 화면 7(먹이)·6(배고파)·2(다른 동물)로 간다.
+// 절전 모드·집에 갈래는 아직 자리만 있다 ("준비 중").
 import animals from '../data/animals.json';
 import cats from '../data/cats.json';
 import config from '../data/config.json';
 import { state } from '../state.js';
+import { go } from '../router.js';
 import { nextStep } from '../route.js';
-import { zoneName } from '../checkpoints.js';
+import { zoneName, checkpoints } from '../checkpoints.js';
+import { startGauge, onGauge, isEmpty } from '../gauge.js';
 import { say } from '../voice.js';
 import { catSvg } from '../components/catArt.js';
 import { bubble } from '../components/bubble.js';
@@ -20,13 +23,37 @@ const ICON_BATTERY = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" 
 const ICON_SCAN = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4"/></g><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" fill="currentColor"/></svg>`;
 const ICON_EXIT = `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></g></svg>`;
 
+const TARGET_NAME = { churu: '숨은 츄르', feed: '먹이 판매대' };
+
 /** 다음 목적지와 안내 문구 정하기 */
 function makeGuide() {
-  // 고른 순서 중 아직 안 만난 첫 동물
+  // 1) 화면 7에서 고른 임시 목적지 (숨은 츄르 / 먹이 판매대)
+  const cp = state.target && checkpoints.find((c) => c.type === state.target.type && c.id === state.target.id);
+  if (cp) {
+    const label = TARGET_NAME[cp.type];
+    const name = `<b>${esc(label)}</b>`;
+    const step = nextStep(state.currentZone, cp.zone);
+    let html;
+    const iga = hasBatchim(label) ? '이' : '가';
+    if (step.arrived) {
+      html =
+        cp.type === 'churu'
+          ? `여기 근처에 ${name}${iga} 있어!<br>QR을 찾아서 찍어 봐`
+          : `여기 근처에 ${name}${iga} 있어!<br>판매대 QR을 찍으면 충전돼`;
+    } else {
+      const lead = cp.type === 'churu' ? `${name} 찾으러 가자!` : `${name}${roOrEuro(label)} 가자!`;
+      html = step.via
+        ? `${lead}<br><b>${esc(step.via)}</b>${roOrEuro(step.via)} 내 가루를 따라와`
+        : `${lead}<br>내 가루를 따라와`;
+    }
+    return { chip: `${label} · ${zoneName(cp.zone)}`, step, html };
+  }
+
+  // 2) 고른 순서 중 아직 안 만난 첫 동물
   const nextId = state.animalOrder.find((id) => !state.visited.includes(id));
   const animal = animals.find((a) => a.id === nextId);
   if (!animal) {
-    return { animal: null, step: null, html: `고른 친구들 다 만났어!<br>더 둘러볼까?` };
+    return { chip: null, step: null, html: `고른 친구들 다 만났어!<br>더 둘러볼까?` };
   }
 
   const name = `<b>${esc(animal.name)}</b>`;
@@ -39,7 +66,7 @@ function makeGuide() {
   } else {
     html = `다음은 ${name}한테 가자!<br>내 가루를 따라와`;
   }
-  return { animal, step, html };
+  return { chip: `${animal.name} · ${zoneName(animal.zone)}`, step, html };
 }
 
 export default {
@@ -47,6 +74,15 @@ export default {
     const cat = cats.find((c) => c.id === state.catId) || cats[0];
     const guide = makeGuide();
     const showArrow = guide.step && !guide.step.arrived;
+
+    // 츄르 게이지: 동행 화면에 처음 들어올 때부터 줄기 시작
+    startGauge();
+    const hungry = isEmpty();
+    // 게이지 0인데 아직 화면 7을 안 보여줬으면 보여준다 (해설 보는 중에 0이 된 경우)
+    if (hungry && !state.hungryShown) {
+      state.hungryShown = true;
+      queueMicrotask(() => go('churu'));
+    }
 
     root.innerHTML = `
       <div class="home">
@@ -56,23 +92,19 @@ export default {
           <canvas class="dust" aria-hidden="true"></canvas>
           <div class="stage-bubble"></div>
           <div class="stage-cat">
-            ${catSvg(cat.art, { tail: true, className: 'floating' })}
+            ${catSvg(cat.art, { tail: true, className: 'floating', mood: hungry ? 'sad' : 'normal' })}
             <div class="cat-shadow"></div>
           </div>
           ${showArrow ? `<div class="stage-arrow">${arrowSvg(guide.step.arrow)}</div>` : ''}
-          ${
-            guide.animal
-              ? `<div class="dest-chip">${esc(guide.animal.name)} · ${esc(zoneName(guide.animal.zone))}</div>`
-              : ''
-          }
+          ${guide.chip ? `<div class="dest-chip">${esc(guide.chip)}</div>` : ''}
         </div>
 
         <div class="safety-note">이동할 땐 앞을 보고 걸어요</div>
 
         <div class="quick-row">
-          <button class="chip-btn" data-todo>먹이 어디서 사?</button>
-          <button class="chip-btn" data-todo>배고파</button>
-          <button class="chip-btn" data-todo>다른 동물</button>
+          <button class="chip-btn" data-go="churu">먹이 어디서 사?</button>
+          <button class="chip-btn" data-go="meal">배고파</button>
+          <button class="chip-btn" data-go="pickAnimals">다른 동물</button>
         </div>
 
         <nav class="bottom-bar">
@@ -82,16 +114,18 @@ export default {
         </nav>
       </div>`;
 
-    // 상단 바
-    root.querySelector('.home-top').appendChild(
-      topBar({
-        subtitle: `탐험 중 · ${config.branchName} · 대여 태블릿`,
-        title: `${josa(cat.name, '와', '과')} 함께`,
-        minutes: state.gaugeMinutes,
-        maxMinutes: config.gaugeStartMinutes,
-        found: state.churuFound,
-        total: config.churuTotal,
-      })
+    // 상단 바 (게이지는 1초마다 갱신)
+    const bar = topBar({
+      subtitle: `탐험 중 · ${config.branchName} · 대여 태블릿`,
+      title: `${josa(cat.name, '와', '과')} 함께`,
+      minutes: state.gaugeMinutes,
+      maxMinutes: config.gaugeStartMinutes,
+      found: state.churuFound,
+      total: config.churuTotal,
+    });
+    root.querySelector('.home-top').appendChild(bar);
+    const offGauge = onGauge((s) =>
+      bar.update({ minutes: s.gaugeMinutes, found: s.churuFound, paused: s.gaugePaused })
     );
 
     // 말풍선
@@ -129,6 +163,11 @@ export default {
       closeScan = openScanOverlay(root);
     });
 
+    // 빠른 버튼: 먹이 어디서 사? → 화면 7, 배고파 → 화면 6, 다른 동물 → 화면 2
+    root.querySelectorAll('[data-go]').forEach((btn) =>
+      btn.addEventListener('click', () => go(btn.dataset.go))
+    );
+
     // 아직 만들지 않은 버튼: 자리만
     root.querySelectorAll('[data-todo]').forEach((btn) =>
       btn.addEventListener('click', () => toast('준비 중이에요'))
@@ -136,6 +175,7 @@ export default {
 
     // 화면을 떠날 때 정리
     return () => {
+      offGauge();
       closeScan?.();
       stopDust?.();
       clearTimeout(voiceTimer);

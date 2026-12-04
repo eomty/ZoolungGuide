@@ -907,3 +907,216 @@
     height: 56px;
   }
 }
+
+/* ───── 단계 4: 게이지 상태 ───── */
+.top-bar.paused .gauge-min {
+  color: var(--green);
+}
+.top-bar.paused .gauge-fill {
+  background: #9fb8a6;
+}
+.top-bar.empty .gauge-min {
+  color: #c0392b;
+}
+
+/* ───── 화면 6: 식사 구역 ───── */
+#screen.screen-meal {
+  background: #fbf3ea;
+}
+.meal-page {
+  gap: 16px;
+}
+.meal-info {
+  padding: 14px 24px;
+  border-radius: 20px;
+  background: var(--green-soft);
+  color: var(--text-sub);
+}
+.meal-stage {
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 28px;
+}
+.meal-bubble {
+  max-width: 90%;
+  padding: 12px 28px;
+  border-radius: 24px;
+  border: 2px solid #f3cfa5;
+  background: var(--orange-soft);
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  text-align: center;
+}
+.meal-art {
+  width: min(60%, 280px);
+}
+.eat-art .cat-svg {
+  width: 70%;
+  margin: 0 auto -10%;
+  position: relative;
+  z-index: 1;
+}
+.eat-art .bowl-svg {
+  width: 100%;
+}
+.sleep-svg {
+  width: 100%;
+}
+.zzz {
+  animation: zzz 2.4s ease-in-out infinite;
+}
+@keyframes zzz {
+  0%,
+  100% {
+    opacity: 0.4;
+    translate: 0 4px;
+  }
+  50% {
+    opacity: 1;
+    translate: 0 -4px;
+  }
+}
+.meal-caption {
+  color: var(--text-sub);
+}
+.meal-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.meal-buttons .btn {
+  font-size: 1.2rem;
+  min-height: 72px;
+}
+
+/* ───── 화면 7: 츄르·먹이 판매대 ───── */
+.churu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.churu-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 1.8rem;
+}
+.churu-gauge {
+  flex: 1;
+  max-width: 320px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.churu-gauge .gauge-track {
+  flex: 1;
+  margin: 0;
+}
+.churu-min {
+  min-width: 2.6em;
+  text-align: right;
+  color: #c4621c;
+}
+.churu-min.zero {
+  color: #c0392b;
+}
+.churu-talk {
+  margin-top: 20px;
+}
+.zone-map {
+  margin-top: 20px;
+  padding: 20px 24px;
+}
+.zone-map-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.zone-map-head h2 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+.zone-map-head span {
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+.zone-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.zone-cell {
+  min-height: 84px;
+  border-radius: 16px;
+  background: var(--green-soft);
+  border: 3px solid transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-sub);
+  text-align: center;
+}
+.zone-cell b {
+  color: var(--text);
+}
+.zone-cell.path {
+  border: 3px dashed var(--orange);
+}
+.zone-cell.here {
+  border-color: var(--green);
+  background: #e0e9e2;
+}
+.zone-cell.target {
+  border-color: var(--orange);
+  background: var(--orange-soft);
+}
+.zone-cell.target b {
+  color: #c4621c;
+}
+.zone-cell.here.target b + b {
+  color: #c4621c;
+}
+.zone-note {
+  margin: 14px 0 0;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .meal-bubble {
+    font-size: 1.25rem;
+  }
+  .meal-stage {
+    min-height: 240px;
+    padding: 20px;
+  }
+  .meal-buttons .btn {
+    font-size: 1.05rem;
+    min-height: 60px;
+    padding: 0 10px;
+  }
+  .churu-title {
+    font-size: 1.5rem;
+  }
+  .zone-map {
+    padding: 16px;
+  }
+  .zone-map-head h2 {
+    font-size: 1.25rem;
+  }
+  .zone-cell {
+    min-height: 64px;
+    font-size: 0.95rem;
+  }
+}

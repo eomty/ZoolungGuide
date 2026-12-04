@@ -25,6 +25,12 @@ export function findPath(from, to) {
   return path;
 }
 
+/** 구역 사이 거리 (지나가는 통로 수, 못 가면 Infinity) */
+export function distance(from, to) {
+  const path = findPath(from, to);
+  return path ? path.length - 1 : Infinity;
+}
+
 /**
  * 다음 한 걸음
  * @returns {{ arrived: boolean, via: string|null, arrow: 'forward'|'left'|'right'|'back' }}

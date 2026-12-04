@@ -8,15 +8,34 @@ import '@fontsource/noto-sans-kr/700.css';
 import './styles/base.css';
 import './styles/screens.css';
 
-import { register, go } from './router.js';
+import { register, go, currentScreen } from './router.js';
+import { state } from './state.js';
+import { onEmpty, addMinutes } from './gauge.js';
+import { DEBUG } from './utils.js';
 import partner from './screens/partner.js';
 import pickAnimals from './screens/pickAnimals.js';
 import home from './screens/home.js';
 import explain from './screens/explain.js';
+import meal from './screens/meal.js';
+import churu from './screens/churu.js';
 
 register('partner', partner); // 화면 1
 register('pickAnimals', pickAnimals); // 화면 2
 register('home', home); // 화면 3
 register('explain', explain); // 화면 4
+register('meal', meal); // 화면 6
+register('churu', churu); // 화면 7
+
+// 츄르 게이지가 0이 되면: 동행 화면이면 바로 화면 7로.
+// 다른 화면(해설 등)이면 동행 화면으로 돌아올 때 보여준다 (home.js)
+onEmpty(() => {
+  if (currentScreen() === 'home' && !state.hungryShown) {
+    state.hungryShown = true;
+    go('churu');
+  }
+});
+
+// 디버그: 브라우저 콘솔에서 상태 확인·조작용 (?debug=1일 때만)
+if (DEBUG) window.jg = { state, go, addMinutes };
 
 go('partner');

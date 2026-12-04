@@ -5,8 +5,11 @@
   "churuTotal": 4,
   "churuBonusMinutes": 15,
   "feedChargeMinutes": 15,
+  "debugSpeed": 60,
   "programAlertMinutesBefore": null,
-  "ttsRate": 1.0,
+  "ttsRate": 1,
   "ttsPitch": 1.15,
-  "_note": "모든 숫자는 임시값. startZone(입구 구역)은 미정이라 z01로 둠. programAlertMinutesBefore는 미정([N]분 전)이라 비워 둠. zones.json의 arrow(forward/left/right/back)는 z01·z02 외에는 임시값"
+  "restPlace": "[쉴 곳 위치]",
+  "toiletPlace": "[화장실 위치]",
+  "_note": "모든 숫자는 임시값. startZone(입구 구역)은 미정이라 z01로 둠. programAlertMinutesBefore는 미정([N]분 전)이라 비워 둠. zones.json의 arrow는 z01·z02 외에는 임시값. checkpoints.json의 츄르·먹이 판매대·식사 구역 zone은 임시값. debugSpeed: ?debug=1일 때 시간 배속(60 = 1분이 1초)"
 }

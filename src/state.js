@@ -8,8 +8,13 @@ function initialState() {
     visited: [], // 해설을 본(만난) 동물 id
     currentZone: config.startZone ?? null, // 마지막으로 인식한 체크포인트의 구역 id (처음엔 입구 구역)
     lastGuide: '', // 마지막으로 소리 내어 읽은 길 안내 문장 (같은 안내 반복 방지)
-    gaugeMinutes: config.gaugeStartMinutes, // 츄르 게이지 남은 분 (단계 4에서 감소 규칙 추가)
+    gaugeMinutes: config.gaugeStartMinutes, // 츄르 게이지 남은 분 (gauge.js가 줄인다)
+    gaugePaused: false, // 식사 구역에서 게이지 멈춤
+    hungryShown: false, // 게이지 0 안내(화면 7)를 이번에 이미 보여줬는지
     churuFound: 0, // 찾은 숨은 츄르 개수
+    foundChuru: [], // 찾은 숨은 츄르 id (같은 츄르는 한 번만)
+    feedCharged: false, // 먹이 판매대 충전 사용 여부 (1회)
+    target: null, // 임시 목적지 { type: 'churu' | 'feed', id } (없으면 다음 동물)
     startedAt: null, // 출발 시각 (작별 화면의 "함께한 시간"용)
   };
 }
