@@ -507,3 +507,231 @@
     height: 34px;
   }
 }
+
+/* ───── QR 읽기 화면 (동행 화면 위에 덮음) ───── */
+.scanning .home {
+  visibility: hidden;
+}
+.scan-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: var(--pad);
+  overflow: hidden;
+}
+.scan-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  left: var(--pad);
+  z-index: 2;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+}
+.scan-close svg {
+  width: 28px;
+  height: 28px;
+}
+.scan-guide {
+  position: relative;
+  z-index: 1;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--white);
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  text-align: center;
+}
+/* 네모 틀 바깥은 어둡게 (큰 그림자로 덮음) */
+.scan-frame {
+  position: relative;
+  width: min(70vw, 70vh, 420px);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.55);
+}
+/* 네 귀퉁이 */
+.scan-frame span {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border: 7px solid var(--orange);
+}
+.scan-frame span:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-top-left-radius: 28px; }
+.scan-frame span:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-top-right-radius: 28px; }
+.scan-frame span:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-bottom-left-radius: 28px; }
+.scan-frame span:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-bottom-right-radius: 28px; }
+.scan-status {
+  position: relative;
+  z-index: 1;
+  min-height: 1.6em;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+.scan-debug {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 640px;
+  padding: 14px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.95);
+}
+.scan-debug-title {
+  margin-bottom: 8px;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.scan-debug-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 22vh;
+  overflow-y: auto;
+}
+.scan-debug-list button {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--green-soft);
+  font-size: 0.85rem;
+}
+
+/* ───── 화면 4: 동물 해설 ───── */
+.explain-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--tap);
+  padding-right: 12px;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  color: var(--green);
+}
+.back-btn svg {
+  width: 30px;
+  height: 30px;
+}
+.checkin-pill {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-size: 1rem;
+}
+.animal-card {
+  margin-top: 20px;
+  overflow: hidden;
+}
+.animal-photo {
+  aspect-ratio: 16 / 9;
+  background: #dfe6d6;
+  display: grid;
+  place-items: center;
+  color: var(--text-sub);
+  font-size: 1.2rem;
+}
+.animal-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.animal-body {
+  padding: 20px 28px 24px;
+}
+.animal-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.animal-name {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 2.2rem;
+}
+.animal-zone {
+  color: var(--text-sub);
+}
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.tag {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--text-sub);
+}
+.tag-rest {
+  background: var(--orange-soft);
+  color: #c4621c;
+}
+.explain-talk {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 24px;
+}
+.explain-cat {
+  flex: none;
+  width: clamp(64px, 12vw, 88px);
+  margin-top: 8px;
+}
+.explain-talk .bubble {
+  flex: 1;
+  box-shadow: none;
+  border-top-left-radius: 8px;
+}
+
+@media (max-width: 480px) {
+  .scan-guide {
+    font-size: 1.1rem;
+  }
+  .back-btn {
+    font-size: 1.2rem;
+  }
+  .checkin-pill {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+  }
+  .animal-body {
+    padding: 16px 18px 20px;
+  }
+  .animal-name {
+    font-size: 1.8rem;
+  }
+  .tag {
+    font-size: 0.9rem;
+    padding: 4px 12px;
+  }
+  .explain-cat {
+    width: 56px;
+  }
+  .btn-orange {
+    min-height: 64px;
+    font-size: 1.2rem;
+  }
+}

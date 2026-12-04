@@ -5,6 +5,8 @@ function initialState() {
   return {
     catId: null, // 고른 고양이 id
     animalOrder: [], // 안내할 동물 id 순서
+    visited: [], // 해설을 본(만난) 동물 id
+    currentZone: null, // 마지막으로 인식한 체크포인트의 구역 id
     gaugeMinutes: config.gaugeStartMinutes, // 츄르 게이지 남은 분 (단계 4에서 감소 규칙 추가)
     churuFound: 0, // 찾은 숨은 츄르 개수
     startedAt: null, // 출발 시각 (작별 화면의 "함께한 시간"용)

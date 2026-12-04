@@ -1,1 +1,23 @@
-[]
+[
+  { "code": "JG:zone:z01", "type": "zone", "id": "z01", "zone": "z01", "label": "[구역 1] 입구" },
+  { "code": "JG:zone:z02", "type": "zone", "id": "z02", "zone": "z02", "label": "[구역 2] 입구" },
+  { "code": "JG:zone:z03", "type": "zone", "id": "z03", "zone": "z03", "label": "[구역 3] 입구" },
+  { "code": "JG:zone:z04", "type": "zone", "id": "z04", "zone": "z04", "label": "[구역 4] 입구" },
+  { "code": "JG:zone:z05", "type": "zone", "id": "z05", "zone": "z05", "label": "[구역 5] 입구" },
+  { "code": "JG:zone:z06", "type": "zone", "id": "z06", "zone": "z06", "label": "[구역 6] 입구" },
+
+  { "code": "JG:animal:duck", "type": "animal", "id": "duck", "zone": "z01", "label": "오리 표지판" },
+  { "code": "JG:animal:stork", "type": "animal", "id": "stork", "zone": "z02", "label": "먹황새 표지판" },
+  { "code": "JG:animal:turtle", "type": "animal", "id": "turtle", "zone": "z03", "label": "거북이 표지판" },
+  { "code": "JG:animal:penguin", "type": "animal", "id": "penguin", "zone": "z04", "label": "펭귄 표지판" },
+  { "code": "JG:animal:animal5", "type": "animal", "id": "animal5", "zone": "z05", "label": "[동물 5] 표지판" },
+  { "code": "JG:animal:animal6", "type": "animal", "id": "animal6", "zone": "z06", "label": "[동물 6] 표지판" },
+
+  { "code": "JG:churu:c1", "type": "churu", "id": "c1", "zone": null, "label": "숨은 츄르 1" },
+  { "code": "JG:churu:c2", "type": "churu", "id": "c2", "zone": null, "label": "숨은 츄르 2" },
+  { "code": "JG:churu:c3", "type": "churu", "id": "c3", "zone": null, "label": "숨은 츄르 3" },
+  { "code": "JG:churu:c4", "type": "churu", "id": "c4", "zone": null, "label": "숨은 츄르 4" },
+
+  { "code": "JG:feed:f1", "type": "feed", "id": "f1", "zone": null, "label": "먹이 판매대" },
+  { "code": "JG:meal:m1", "type": "meal", "id": "m1", "zone": null, "label": "식사 구역" }
+]

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주렁 가이드 테스트 QR</title>
+<style>
+  body { margin: 0; padding: 24px; font-family: 'Noto Sans KR', sans-serif; background: #F3F6EF; color: #1D2A22; }
+  h1 { margin: 0 0 4px; color: #2F6B4F; }
+  p { margin: 0 0 20px; color: #4D5C52; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+  .card { margin: 0; padding: 16px; background: #fff; border-radius: 16px; text-align: center; break-inside: avoid; }
+  .card svg { width: 100%; max-width: 200px; height: auto; display: block; margin: 8px auto; }
+  .type { font-size: 13px; color: #2F6B4F; font-weight: 700; }
+  figcaption strong { display: block; font-size: 17px; }
+  figcaption code { font-size: 12px; color: #4D5C52; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    .card { border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+  <h1>주렁 가이드 테스트 QR</h1>
+  <p>동행 화면의 [체크포인트]를 누르고 아래 QR을 비추세요. 이 파일은 <code>npm run qr</code>로 다시 만들 수 있어요 (checkpoints.json 기준).</p>
+  <div class="grid">
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h2m3 0h7M1 2.5h1m5 0h1m1 0h4m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h2m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M11 8.5h3M1 9.5h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m4 0h1m2 0h1M2 10.5h2m6 0h2m2 0h2m1 0h1m2 0h1M1 11.5h1m1 0h5m3 0h1m1 0h1m3 0h2m1 0h2M2 12.5h3m1 0h1m1 0h2m8 0h1m1 0h2M4 13.5h2m1 0h2m4 0h2m1 0h3M9 14.5h2m1 0h1m1 0h7M1 15.5h7m2 0h1m1 0h1m3 0h2m2 0h2M1 16.5h1m5 0h1m3 0h4m1 0h2m3 0h1M1 17.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1M1 18.5h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h1m1 0h5M1 19.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h3m3 0h1M1 20.5h1m5 0h1m2 0h1m3 0h1m2 0h1m2 0h1M1 21.5h7m1 0h2m2 0h2m1 0h1m3 0h2"/></svg>
+
+      <figcaption>
+        <strong>[구역 1] 입구</strong>
+        <code>JG:zone:z01</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m1 0h1m3 0h7M1 2.5h1m5 0h1m1 0h2m1 0h2m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h5m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m7 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h2M1 9.5h1m2 0h9m1 0h1m2 0h1m1 0h3M2 10.5h1m1 0h1m3 0h6m2 0h1m1 0h2m1 0h1M1 11.5h3m1 0h1m1 0h2m3 0h2m2 0h1m3 0h2M5 12.5h1m3 0h2m2 0h2m1 0h4m1 0h1M1 13.5h2m1 0h5m1 0h1m1 0h2m3 0h1m2 0h1M9 14.5h1m3 0h2m2 0h1m2 0h2M1 15.5h7m1 0h1m2 0h1m1 0h2m1 0h1M1 16.5h1m5 0h1m1 0h3m3 0h1m2 0h3M1 17.5h1m1 0h3m1 0h1m1 0h3m2 0h1m2 0h1M1 18.5h1m1 0h3m1 0h1m1 0h2m1 0h2m4 0h1M1 19.5h1m1 0h3m1 0h1m2 0h1m1 0h4m1 0h2m1 0h2M1 20.5h1m5 0h1m2 0h2m2 0h8M1 21.5h7m1 0h1m1 0h1m1 0h1m1 0h1"/></svg>
+
+      <figcaption>
+        <strong>[구역 2] 입구</strong>
+        <code>JG:zone:z02</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h2m1 0h1m1 0h7M1 2.5h1m5 0h1m3 0h3m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h4m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1M1 9.5h1m1 0h5m4 0h1m2 0h5M3 10.5h1m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3M1 11.5h1m3 0h3m5 0h1m1 0h2m1 0h1m1 0h1M2 12.5h2m4 0h1m3 0h3m4 0h1m1 0h1M1 13.5h1m2 0h1m2 0h1m1 0h3m1 0h3m2 0h1m2 0h1M9 14.5h1m1 0h1m1 0h1m1 0h3M1 15.5h7m2 0h1m1 0h1m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m6 0h6M1 17.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1M1 18.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2M1 19.5h1m1 0h3m1 0h1m1 0h2m2 0h1M1 20.5h1m5 0h1m3 0h2m4 0h3M1 21.5h7m1 0h2m2 0h3m1 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>[구역 3] 입구</strong>
+        <code>JG:zone:z03</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m2 0h1m1 0h7M1 2.5h1m5 0h1m3 0h1m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h4m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3M1 9.5h1m1 0h5m2 0h3m2 0h5M1 10.5h1m3 0h2m1 0h1m2 0h3m1 0h1m1 0h3M2 11.5h4m1 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h1M1 12.5h1m1 0h1m1 0h1m3 0h2m1 0h3m4 0h1m1 0h1M2 13.5h4m1 0h1m3 0h1m1 0h3m2 0h1m2 0h1M9 14.5h2m2 0h1m1 0h3M1 15.5h7m2 0h3m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m6 0h6M1 17.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h2m2 0h1M1 18.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h2M1 19.5h1m1 0h3m1 0h1m1 0h2m2 0h1M1 20.5h1m5 0h1m3 0h1m1 0h1m3 0h3M1 21.5h7m1 0h2m1 0h4m1 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>[구역 4] 입구</strong>
+        <code>JG:zone:z04</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h4m2 0h7M1 2.5h1m5 0h1m2 0h1m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h2m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h2m1 0h2M1 9.5h1m3 0h1m1 0h6m1 0h5m2 0h1M1 10.5h1m1 0h2m1 0h1m2 0h1m1 0h4m1 0h6M1 11.5h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h3m1 0h2M2 12.5h1m1 0h1m3 0h1m1 0h1m3 0h1m2 0h2m2 0h1M3 13.5h1m1 0h1m1 0h5m1 0h1m2 0h1m1 0h1m1 0h1M9 14.5h3m1 0h2m2 0h1m2 0h2M1 15.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h4M1 16.5h1m5 0h1m3 0h3m2 0h1m3 0h2M1 17.5h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h3m1 0h1M1 18.5h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m2 0h2M1 19.5h1m1 0h3m1 0h1m2 0h1m1 0h1m4 0h3M1 20.5h1m5 0h1M1 21.5h7m1 0h2m1 0h2m2 0h2m3 0h1"/></svg>
+
+      <figcaption>
+        <strong>[구역 5] 입구</strong>
+        <code>JG:zone:z05</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m3 0h1m3 0h7M1 2.5h1m5 0h1m2 0h4m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h4m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3M1 9.5h1m1 0h5m2 0h1m1 0h1m2 0h5M5 10.5h1m2 0h1m3 0h2m1 0h1m1 0h3M2 11.5h3m2 0h5m1 0h1m1 0h2m1 0h1m1 0h1M2 12.5h4m2 0h1m1 0h1m1 0h3m4 0h1m1 0h1M1 13.5h2m2 0h1m1 0h2m2 0h1m1 0h3m2 0h1m2 0h1M9 14.5h1m1 0h1m1 0h1m1 0h3M1 15.5h7m4 0h1m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m1 0h1m4 0h6M1 17.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m2 0h1M1 18.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h2M1 19.5h1m1 0h3m1 0h1m1 0h1m3 0h1M1 20.5h1m5 0h1m2 0h1m6 0h3M1 21.5h7m1 0h1m1 0h5m1 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>[구역 6] 입구</strong>
+        <code>JG:zone:z06</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m4 0h7M1 2.5h1m5 0h1m3 0h1m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h4M1 9.5h1m1 0h5m3 0h1m3 0h5M1 10.5h1m1 0h4m1 0h2m6 0h4M3 11.5h3m1 0h8m3 0h1m1 0h1M1 12.5h2m1 0h3m1 0h2m1 0h2m1 0h1m4 0h1m1 0h1M2 13.5h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1M9 14.5h3m2 0h4M1 15.5h7m4 0h2m6 0h1M1 16.5h1m5 0h1m1 0h1m2 0h2m4 0h2m1 0h1M1 17.5h1m1 0h3m1 0h1m1 0h1m1 0h7m2 0h2M1 18.5h1m1 0h3m1 0h1m1 0h4m2 0h3m1 0h1M1 19.5h1m1 0h3m1 0h1m1 0h5m1 0h1m2 0h2M1 20.5h1m5 0h1m2 0h1m2 0h2m1 0h4M1 21.5h7m1 0h1m2 0h2m1 0h1m1 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>오리 표지판</strong>
+        <code>JG:animal:duck</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h3m1 0h4m2 0h7M1 2.5h1m5 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m5 0h1m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h2m2 0h1m1 0h2m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m1 0h1m2 0h2M1 9.5h1m1 0h2m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m2 0h1m1 0h2M3 10.5h1m1 0h2m6 0h4m1 0h1m3 0h3M2 11.5h1m1 0h1m1 0h6m2 0h1m2 0h3m1 0h1m1 0h2M2 12.5h1m2 0h1m3 0h4m3 0h2m1 0h1m1 0h5M2 13.5h2m3 0h4m2 0h1m1 0h1m2 0h2m1 0h5M3 14.5h4m1 0h1m3 0h2m1 0h3m1 0h3m2 0h1M2 15.5h1m4 0h2m1 0h1m1 0h1m1 0h1m2 0h1m4 0h3M1 16.5h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h1m2 0h1M3 17.5h7m3 0h1m1 0h1m1 0h5m1 0h3M9 18.5h3m3 0h3m3 0h2M1 19.5h7m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m1 0h5M1 20.5h1m5 0h1m1 0h4m1 0h4m3 0h2m2 0h1M1 21.5h1m1 0h3m1 0h1m2 0h2m2 0h2m1 0h5m2 0h2M1 22.5h1m1 0h3m1 0h1m1 0h1m1 0h1m5 0h3m1 0h3m1 0h1M1 23.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h3m1 0h4m1 0h1M1 24.5h1m5 0h1m2 0h1m1 0h4m2 0h1m3 0h2M1 25.5h7m1 0h1m1 0h2m6 0h7"/></svg>
+
+      <figcaption>
+        <strong>먹황새 표지판</strong>
+        <code>JG:animal:stork</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h2m1 0h1m1 0h1m3 0h7M1 2.5h1m5 0h1m1 0h1m3 0h2m4 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m5 0h1m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m3 0h4m4 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h4m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m3 0h3m1 0h3m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h1m1 0h1m3 0h2M1 9.5h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m3 0h1m3 0h1m2 0h1M1 10.5h2m1 0h3m3 0h1m2 0h2m2 0h1m1 0h2m1 0h2m1 0h1M1 11.5h1m3 0h3m2 0h1m1 0h1m2 0h1m1 0h1m3 0h1m3 0h1M1 12.5h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h7m1 0h1m3 0h1M1 13.5h3m2 0h2m1 0h1m1 0h2m2 0h5m4 0h2M2 14.5h2m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1M1 15.5h1m1 0h1m1 0h1m1 0h2m5 0h1m2 0h9M2 16.5h3m1 0h1m1 0h3m1 0h1m3 0h3m1 0h1m3 0h2M1 17.5h1m1 0h5m1 0h2m2 0h1m3 0h5M9 18.5h1m2 0h3m2 0h1m3 0h1m1 0h2M1 19.5h7m3 0h3m1 0h3m1 0h1m1 0h1m2 0h2M1 20.5h1m5 0h1m3 0h1m1 0h3m1 0h1m3 0h1m2 0h1M1 21.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h5m3 0h1M1 22.5h1m1 0h3m1 0h1m2 0h3m2 0h3m2 0h4M1 23.5h1m1 0h3m1 0h1m1 0h2m3 0h1m2 0h2m1 0h4m1 0h1M1 24.5h1m5 0h1m2 0h1m1 0h1m4 0h1m6 0h1M1 25.5h7m1 0h1m1 0h1m1 0h1m2 0h5m3 0h2"/></svg>
+
+      <figcaption>
+        <strong>거북이 표지판</strong>
+        <code>JG:animal:turtle</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m3 0h1m1 0h3m1 0h7M1 2.5h1m5 0h1m2 0h1m2 0h3m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h1m4 0h2m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m5 0h3m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m6 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M12 8.5h2m1 0h1M1 9.5h1m1 0h1m3 0h2m5 0h2m1 0h1m2 0h1m2 0h1m1 0h1M1 10.5h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h8m3 0h3M2 11.5h1m2 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h3m1 0h2M1 12.5h1m1 0h1m9 0h2m2 0h1m1 0h4m1 0h2M1 13.5h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1m2 0h2m1 0h1m2 0h1M3 14.5h2m1 0h1m3 0h1m2 0h1m2 0h5M1 15.5h4m1 0h2m2 0h2m1 0h4m1 0h2m1 0h1m1 0h1m1 0h1M3 16.5h2m1 0h1m2 0h2m1 0h2m1 0h3m4 0h1m2 0h1M1 17.5h2m2 0h4m1 0h2m2 0h9m1 0h1M9 18.5h1m1 0h1m2 0h2m1 0h1m3 0h3M1 19.5h7m1 0h4m4 0h1m1 0h1m1 0h2m2 0h1M1 20.5h1m5 0h1m3 0h1m2 0h1m1 0h2m3 0h2m1 0h1M1 21.5h1m1 0h3m1 0h1m2 0h1m1 0h3m1 0h7m1 0h2M1 22.5h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h2m2 0h1m1 0h2M1 23.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1m2 0h1m1 0h3M1 24.5h1m5 0h1m3 0h3m1 0h1m1 0h2m1 0h1m1 0h1M1 25.5h7m1 0h1m4 0h2m1 0h1m1 0h1m2 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>펭귄 표지판</strong>
+        <code>JG:animal:penguin</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m1 0h1m1 0h2m1 0h1m1 0h7M1 2.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m2 0h3m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m3 0h2m1 0h4m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 8.5h1m2 0h4M1 9.5h1m1 0h1m1 0h1m1 0h1m3 0h3m1 0h3m3 0h1m2 0h1M1 10.5h1m1 0h2m4 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h2m1 0h1M1 11.5h1m2 0h1m1 0h3m1 0h1m1 0h3m6 0h1m3 0h1M1 12.5h5m7 0h1m2 0h1m1 0h2m1 0h1m3 0h1M2 13.5h7m1 0h4m3 0h3m4 0h2M3 14.5h3m3 0h1m1 0h4m2 0h3m2 0h1m1 0h1M1 15.5h1m1 0h5m1 0h5m1 0h1m3 0h7M2 16.5h3m3 0h1m4 0h5m2 0h1m3 0h2M1 17.5h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h7M9 18.5h1m2 0h1m2 0h3m3 0h1m1 0h2M1 19.5h7m2 0h1m3 0h1m1 0h2m1 0h1m1 0h1m2 0h2M1 20.5h1m5 0h1m2 0h1m1 0h1m4 0h1m3 0h1M1 21.5h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h5m3 0h1M1 22.5h1m1 0h3m1 0h1m3 0h4m5 0h4M1 23.5h1m1 0h3m1 0h1m1 0h5m1 0h1m4 0h4m1 0h1M1 24.5h1m5 0h1m3 0h1m1 0h5m1 0h1m4 0h1M1 25.5h7m1 0h1m2 0h1m2 0h3m2 0h1m3 0h2"/></svg>
+
+      <figcaption>
+        <strong>[동물 5] 표지판</strong>
+        <code>JG:animal:animal5</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">동물</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 27 27" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h27v27H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h2m1 0h1m2 0h3m1 0h7M1 2.5h1m5 0h1m2 0h1m1 0h1m1 0h2m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m3 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h6m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m2 0h2m5 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 8.5h1m1 0h1m1 0h1m1 0h1M1 9.5h1m1 0h1m3 0h2m4 0h3m1 0h1m2 0h1m2 0h1m1 0h1M3 10.5h2m1 0h1m1 0h3m1 0h8m3 0h3M1 11.5h3m1 0h1m1 0h2m1 0h3m3 0h1m1 0h1m1 0h3m1 0h2M2 12.5h4m2 0h1m1 0h1m2 0h2m4 0h4m1 0h2M5 13.5h5m2 0h3m1 0h2m1 0h2m1 0h1m2 0h1M2 14.5h4m2 0h1m1 0h1m2 0h1m2 0h2m1 0h2M1 15.5h9m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h1M4 16.5h1m7 0h2m1 0h1m1 0h2m3 0h1m2 0h1M1 17.5h3m1 0h3m3 0h1m2 0h2m1 0h6m1 0h1M9 18.5h2m3 0h2m1 0h1m3 0h3M1 19.5h7m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2m2 0h1M1 20.5h1m5 0h1m3 0h1m2 0h1m1 0h2m3 0h2m1 0h1M1 21.5h1m1 0h3m1 0h1m3 0h4m1 0h7m1 0h2M1 22.5h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h1m1 0h2M1 23.5h1m1 0h3m1 0h1m1 0h2m2 0h4m1 0h1m2 0h1m1 0h3M1 24.5h1m5 0h1m4 0h2m1 0h1m1 0h4m1 0h1M1 25.5h7m1 0h1m4 0h2m1 0h2m3 0h1m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>[동물 6] 표지판</strong>
+        <code>JG:animal:animal6</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">숨은 츄르</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m3 0h2m2 0h7M1 2.5h1m5 0h1m2 0h2m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3M1 9.5h1m1 0h5m2 0h3m2 0h5M3 10.5h1m1 0h1m3 0h2m1 0h3m2 0h3M1 11.5h1m1 0h1m1 0h3m2 0h1m2 0h2m3 0h1m1 0h1M5 12.5h2m1 0h6m2 0h2m1 0h1m1 0h1M2 13.5h1m2 0h1m1 0h1m3 0h1m1 0h4m1 0h1m2 0h1M9 14.5h2m2 0h1m1 0h1m1 0h1M1 15.5h7m4 0h1m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m4 0h1m3 0h4M1 17.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1M1 18.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m3 0h1m1 0h1M1 19.5h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h1M1 20.5h1m5 0h1m4 0h2m2 0h1m1 0h2M1 21.5h7m1 0h1m1 0h1m1 0h5m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>숨은 츄르 1</strong>
+        <code>JG:churu:c1</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">숨은 츄르</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m3 0h1m3 0h7M1 2.5h1m5 0h1m4 0h1m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3M1 9.5h1m1 0h5m4 0h1m2 0h5M1 10.5h3m2 0h1m2 0h1m1 0h4m2 0h3M1 11.5h3m2 0h3m4 0h2m3 0h1m1 0h1M1 12.5h1m1 0h1m1 0h1m2 0h3m1 0h2m2 0h2m1 0h1m1 0h1M1 13.5h2m1 0h2m1 0h2m2 0h1m1 0h4m1 0h1m2 0h1M9 14.5h2m2 0h1m1 0h1m1 0h1M1 15.5h7m4 0h1m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m1 0h1m2 0h1m3 0h4M1 17.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m5 0h1M1 18.5h1m1 0h3m1 0h1m1 0h2m2 0h1m3 0h1m1 0h1M1 19.5h1m1 0h3m1 0h1m1 0h1m3 0h3m2 0h1M1 20.5h1m5 0h1m2 0h2m4 0h1m1 0h2M1 21.5h7m1 0h1m3 0h5m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>숨은 츄르 2</strong>
+        <code>JG:churu:c2</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">숨은 츄르</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m2 0h1m1 0h2m1 0h7M1 2.5h1m5 0h1m3 0h2m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h4m2 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h2m1 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3M1 9.5h1m1 0h5m2 0h1m1 0h1m2 0h5M1 10.5h1m1 0h1m1 0h2m2 0h6m2 0h3M1 11.5h1m1 0h1m2 0h2m1 0h1m3 0h2m3 0h1m1 0h1M1 12.5h2m1 0h3m3 0h4m2 0h2m1 0h1m1 0h1M1 13.5h5m1 0h2m2 0h1m1 0h4m1 0h1m2 0h1M9 14.5h1m1 0h1m1 0h1m1 0h1m1 0h1M1 15.5h7m2 0h3m2 0h1m4 0h1M1 16.5h1m5 0h1m1 0h1m1 0h1m2 0h1m3 0h4M1 17.5h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m5 0h1M1 18.5h1m1 0h3m1 0h1m1 0h3m1 0h1m3 0h1m1 0h1M1 19.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h3m2 0h1M1 20.5h1m5 0h1m2 0h3m3 0h1m1 0h2M1 21.5h7m1 0h2m2 0h5m2 0h1"/></svg>
+
+      <figcaption>
+        <strong>숨은 츄르 3</strong>
+        <code>JG:churu:c3</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">숨은 츄르</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m1 0h3m1 0h7M1 2.5h1m5 0h1m2 0h2m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m4 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m2 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m2 0h2M1 9.5h1m3 0h1m1 0h6m1 0h5m2 0h1M2 10.5h3m3 0h1m1 0h1m1 0h2m1 0h7M1 11.5h2m1 0h6m2 0h1m1 0h1m2 0h1m1 0h2M1 12.5h1m2 0h2m2 0h2m6 0h1m1 0h1m2 0h1M2 13.5h2m3 0h1m3 0h1m1 0h1m4 0h1m1 0h1M9 14.5h1m3 0h2m1 0h2m2 0h2M1 15.5h7m1 0h3m1 0h1m1 0h1m1 0h4M1 16.5h1m5 0h1m4 0h3m2 0h1m2 0h2M1 17.5h1m1 0h3m1 0h1m1 0h4m1 0h1m1 0h1m3 0h1M1 18.5h1m1 0h3m1 0h1m2 0h2m1 0h5m1 0h3M1 19.5h1m1 0h3m1 0h1m4 0h1m1 0h2m1 0h1m1 0h1M1 20.5h1m5 0h1m2 0h1m1 0h1m3 0h2M1 21.5h7m1 0h1m2 0h2m3 0h1m3 0h1"/></svg>
+
+      <figcaption>
+        <strong>숨은 츄르 4</strong>
+        <code>JG:churu:c4</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">먹이 판매대</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m2 0h1m2 0h7M1 2.5h1m5 0h1m2 0h3m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m3 0h3m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m3 0h1m1 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1M1 9.5h1m3 0h1m1 0h5m1 0h6m2 0h1M1 10.5h3m2 0h1m3 0h2m1 0h2m1 0h6M1 11.5h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2M1 12.5h3m1 0h2m1 0h2m2 0h3m1 0h3m2 0h1M1 13.5h1m2 0h1m2 0h1m2 0h3m1 0h1m1 0h1m1 0h1m1 0h1M9 14.5h2m1 0h2m1 0h1m1 0h1m2 0h2M1 15.5h7m1 0h4m2 0h1m1 0h4M1 16.5h1m5 0h1m9 0h1m3 0h1M1 17.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1M1 18.5h1m1 0h3m1 0h1m2 0h1m2 0h3m1 0h5M1 19.5h1m1 0h3m1 0h1m2 0h2m1 0h2m2 0h3M1 20.5h1m5 0h1m2 0h4m3 0h1M1 21.5h7m1 0h2m1 0h1m1 0h3m4 0h1"/></svg>
+
+      <figcaption>
+        <strong>먹이 판매대</strong>
+        <code>JG:feed:f1</code>
+      </figcaption>
+    </figure>
+    <figure class="card">
+      <div class="type">식사 구역</div>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 23" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h23v23H0z"/><path stroke="#000000" d="M1 1.5h7m1 0h1m1 0h1m1 0h1m1 0h7M1 2.5h1m5 0h1m1 0h1m1 0h1m1 0h1m1 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h2m4 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m2 0h2m3 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m7 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h1m1 0h1M1 9.5h1m1 0h2m1 0h3m1 0h2m3 0h1m2 0h1m1 0h2M2 10.5h3m6 0h1m1 0h1m1 0h1m1 0h3M2 11.5h1m2 0h6m2 0h1m5 0h3M1 12.5h1m1 0h4m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2M2 13.5h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m1 0h2m2 0h1M9 14.5h3m2 0h1m2 0h3m1 0h1M1 15.5h7m1 0h1m6 0h2m1 0h1M1 16.5h1m5 0h1m1 0h1m1 0h3m4 0h2m1 0h1M1 17.5h1m1 0h3m1 0h1m3 0h2m1 0h1m3 0h2M1 18.5h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h3M1 19.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m3 0h2M1 20.5h1m5 0h1m2 0h1m1 0h2m1 0h2m4 0h1M1 21.5h7m1 0h6m1 0h2m1 0h1"/></svg>
+
+      <figcaption>
+        <strong>식사 구역</strong>
+        <code>JG:meal:m1</code>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>

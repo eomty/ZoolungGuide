@@ -208,3 +208,23 @@ body.camera-on #camera {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+.btn-orange {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--orange);
+  color: var(--white);
+  min-height: 72px;
+}
+.btn-orange svg {
+  width: 30px;
+  height: 30px;
+}
+.btn-outline {
+  background: var(--white);
+  color: var(--green);
+  border: 2px solid #d3dccf;
+  min-height: 64px;
+}

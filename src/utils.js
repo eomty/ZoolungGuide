@@ -1,5 +1,8 @@
 // 작은 도우미 함수들
 
+/** 주소에 ?debug=1 이 붙어 있으면 시연·테스트용 기능을 보여준다 */
+export const DEBUG = new URLSearchParams(location.search).get('debug') === '1';
+
 /** HTML에 넣을 글자 이스케이프 */
 export function esc(text) {
   return String(text ?? '')
