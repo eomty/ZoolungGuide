@@ -8,6 +8,22 @@ function loadModelViewer() {
   return loading;
 }
 
+// 미리 받아 둔 모델 (주소 → 메모리 속 파일 주소). 와이파이가 끊겨도 AR이 뜨게
+const cached = new Map();
+
+/** 3D 프로그램과 모델 파일을 미리 받아 둔다 (출발 후 쉬는 시간에) */
+export function prefetchModels(srcList) {
+  loadModelViewer().catch(() => {});
+  for (const src of srcList) {
+    if (!src || cached.has(src)) continue;
+    cached.set(src, src); // 받는 중에도 원래 주소로 쓸 수 있게
+    fetch(src)
+      .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+      .then((blob) => cached.set(src, URL.createObjectURL(blob)))
+      .catch(() => cached.delete(src));
+  }
+}
+
 /**
  * @param {HTMLElement} box 3D를 넣을 자리
  * @param {{ model: string|null, photo: string|null, name: string }} animal
@@ -27,7 +43,7 @@ export async function showModel(box, { model, photo, name }) {
   }
 
   const mv = document.createElement('model-viewer');
-  mv.setAttribute('src', model);
+  mv.setAttribute('src', cached.get(model) || model);
   mv.setAttribute('alt', `3D ${name}`);
   mv.setAttribute('camera-controls', ''); // 드래그로 360도 회전, 두 손가락으로 확대
   mv.setAttribute('touch-action', 'none');

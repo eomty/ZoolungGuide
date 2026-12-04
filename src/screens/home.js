@@ -1,6 +1,7 @@
 // 화면 3: 동행 메인 (카메라 배경 + 고양이 + 말풍선 + 츄르 게이지 + 길 안내)
 // 체크포인트 버튼은 QR 읽기 화면, 빠른 버튼은 화면 7(먹이)·6(배고파)·2(다른 동물), 집에 갈래는 화면 8.
-// 체험 시간이 다가오면 위쪽에 알림 카드. 절전 모드는 아직 자리만 있다 ("준비 중").
+// 체험 시간이 다가오면 위쪽에 알림 카드. 절전 모드는 카메라를 끄고 2D 배경으로.
+// 태블릿을 내리면(기울기) 카메라를 잠시 멈춘다.
 import animals from '../data/animals.json';
 import cats from '../data/cats.json';
 import config from '../data/config.json';
@@ -12,6 +13,9 @@ import { startGauge, onGauge, isEmpty } from '../gauge.js';
 import { dueProgram, programById } from '../programs.js';
 import { say } from '../voice.js';
 import { programAlert } from '../components/programAlert.js';
+import { startCamera, stopCamera, isCameraOn, pauseCamera } from '../camera.js';
+import { onTilt, isLowered } from '../tilt.js';
+import { prefetchModels } from '../components/modelView.js';
 import { catSvg } from '../components/catArt.js';
 import { bubble } from '../components/bubble.js';
 import { topBar } from '../components/topBar.js';
@@ -111,7 +115,15 @@ export default {
 
     // 츄르 게이지: 동행 화면에 처음 들어올 때부터 줄기 시작
     startGauge();
-    state.homeEnteredAt ??= Date.now();
+    if (!state.homeEnteredAt) {
+      state.homeEnteredAt = Date.now();
+      // 와이파이가 끊겨도 AR이 뜨도록 3D 프로그램과 모델을 미리 받아 둔다
+      setTimeout(() => prefetchModels(animals.map((a) => a.model).filter(Boolean)), 3000);
+    }
+
+    // 카메라: 절전 모드면 끄고, 아니면 켜 둔다 (QR·AR에서 잠깐 켰다가 돌아온 경우 포함)
+    if (state.powerSave) stopCamera();
+    else if (!isCameraOn()) startCamera();
     const hungry = isEmpty();
     // 게이지 0인데 아직 화면 7을 안 보여줬으면 보여준다 (해설 보는 중에 0이 된 경우)
     if (hungry && !state.hungryShown) {
@@ -144,7 +156,7 @@ export default {
         </div>
 
         <nav class="bottom-bar">
-          <button class="side-btn" data-todo>${ICON_BATTERY}<span>절전 모드</span></button>
+          <button class="side-btn power-btn ${state.powerSave ? 'on' : ''}" data-action="power">${ICON_BATTERY}<span>${state.powerSave ? '절전 중' : '절전 모드'}</span></button>
           <button class="scan-btn ${guide.step?.arrived ? 'pulse' : ''}" data-action="scan">${ICON_SCAN}<span>체크포인트</span></button>
           <button class="side-btn" data-go="bye">${ICON_EXIT}<span>집에 갈래</span></button>
         </nav>
@@ -225,6 +237,7 @@ export default {
     let closeScan = null;
     root.querySelector('[data-action="scan"]').addEventListener('click', () => {
       voice?.stop();
+      pauseCamera(false); // QR을 읽어야 하니 멈춰 있었으면 다시
       closeScan = openScanOverlay(root);
     });
 
@@ -233,13 +246,33 @@ export default {
       btn.addEventListener('click', () => go(btn.dataset.go))
     );
 
-    // 아직 만들지 않은 버튼: 자리만
-    root.querySelectorAll('[data-todo]').forEach((btn) =>
-      btn.addEventListener('click', () => toast('준비 중이에요'))
-    );
+    // 절전 모드: 카메라 끄고 2D 배경 ↔ 다시 켜기
+    const powerBtn = root.querySelector('[data-action="power"]');
+    powerBtn.addEventListener('click', () => {
+      state.powerSave = !state.powerSave;
+      powerBtn.classList.toggle('on', state.powerSave);
+      powerBtn.querySelector('span').textContent = state.powerSave ? '절전 중' : '절전 모드';
+      if (state.powerSave) {
+        stopCamera();
+        toast('절전 모드: 카메라를 껐어요');
+      } else {
+        startCamera();
+        toast('카메라를 다시 켰어요');
+      }
+    });
+
+    // 태블릿을 내리면 카메라 잠시 멈춤 (QR 읽는 중에는 멈추지 않음)
+    const applyTilt = (lowered) => {
+      const scanning = root.classList.contains('scanning');
+      pauseCamera(lowered && !scanning);
+    };
+    const offTilt = onTilt(applyTilt);
+    if (isLowered()) applyTilt(true);
 
     // 화면을 떠날 때 정리
     return () => {
+      offTilt();
+      pauseCamera(false);
       offGauge();
       closeScan?.();
       stopDust?.();

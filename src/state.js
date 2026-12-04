@@ -19,6 +19,7 @@ function initialState() {
     announced: [], // 소리 내어 알린 체험 id
     homeEnteredAt: null, // 동행 화면에 처음 들어온 시각 (디버그 시연 알림용)
     demoProgramStart: null, // 디버그 시연용 체험 시작 시각
+    powerSave: false, // 절전 모드 (카메라 끄고 2D 배경)
     startedAt: null, // 출발 시각 (작별 화면의 "함께한 시간"용)
   };
 }

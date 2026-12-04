@@ -4,6 +4,7 @@ import config from '../data/config.json';
 import { state } from '../state.js';
 import { go } from '../router.js';
 import { startCamera } from '../camera.js';
+import { keepScreenOn } from '../wakeLock.js';
 import { catSvg } from '../components/catArt.js';
 import { esc } from '../utils.js';
 
@@ -77,6 +78,7 @@ export default {
       state.startedAt = Date.now();
       // 버튼 클릭 안에서 바로 카메라 권한 요청 (기다리지 않고 다음 화면으로 넘어감)
       startCamera();
+      keepScreenOn(); // 관람 중 화면 꺼짐 방지
       go('pickAnimals');
     });
   },

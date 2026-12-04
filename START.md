@@ -18,6 +18,12 @@ CLAUDE.md와 docs/SPEC.md, docs/mockups 화면 이미지를 먼저 읽어줘.
 그다음 SPEC의 개발 단계 1(뼈대)을 어떻게 만들지 폴더 구조와 방식부터 제안해줘. 코드는 내가 확인한 뒤에 작성해.
 ```
 
+## 배포 주소와 다른 PC
+
+- 배포 주소: https://eomty.github.io/JureongGuide/ (리허설용: 주소 끝에 `?debug=1`). `main`에 push하면 자동으로 다시 배포됩니다.
+- 다른 PC에서 처음: `cd /d C:\ && git clone https://github.com/eomty/JureongGuide.git jureong-guide && cd /d C:\jureong-guide && npm install && claude`
+- 다른 PC에서 이어서: `cd /d C:\jureong-guide && git pull && npm install && npm run dev`
+
 ## 3. 이후 진행
 
 - 단계마다 "제안 → 확인 → 구현 → 태블릿 확인" 순서로 진행합니다.

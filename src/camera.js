@@ -64,8 +64,18 @@ export function isCameraOn() {
   return !!stream;
 }
 
+/** 카메라 잠깐 쉬기/다시 (태블릿을 내렸을 때). 스트림은 유지한 채 영상만 멈춘다 */
+export function pauseCamera(paused) {
+  if (!stream) return;
+  stream.getVideoTracks().forEach((t) => (t.enabled = !paused));
+  if (paused) video().pause();
+  else video().play().catch(() => {});
+  document.body.classList.toggle('camera-paused', paused);
+}
+
 function setOn(on) {
   document.body.classList.toggle('camera-on', on);
+  if (!on) document.body.classList.remove('camera-paused');
 }
 
 // 다른 앱에 갔다가 돌아왔을 때 카메라가 끊겼으면 다시 켠다 (권한은 이미 받은 상태)

@@ -12,6 +12,7 @@ import { register, go, currentScreen } from './router.js';
 import { state } from './state.js';
 import { onEmpty, addMinutes } from './gauge.js';
 import { DEBUG } from './utils.js';
+import { mountDebugPanel } from './components/debugPanel.js';
 import partner from './screens/partner.js';
 import pickAnimals from './screens/pickAnimals.js';
 import home from './screens/home.js';
@@ -39,7 +40,10 @@ onEmpty(() => {
   }
 });
 
-// 디버그: 브라우저 콘솔에서 상태 확인·조작용 (?debug=1일 때만)
-if (DEBUG) window.jg = { state, go, addMinutes };
+// 디버그 (?debug=1일 때만): 시연 리허설용 패널 + 브라우저 콘솔용 jg
+if (DEBUG) {
+  mountDebugPanel();
+  window.jg = { state, go, addMinutes };
+}
 
 go('partner');

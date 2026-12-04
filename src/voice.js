@@ -6,6 +6,17 @@ import config from './data/config.json';
 const CHARS_PER_SEC = 6.5 * (config.ttsRate || 1); // TTS 길이 어림용 (초당 글자 수)
 
 let current = null; // 지금 재생 중인 내레이션
+let muted = false; // 리허설용 음성 끄기 (디버그 패널)
+
+/** 음성 끄기/켜기 */
+export function setMuted(m) {
+  muted = m;
+  if (m) stopVoice();
+}
+
+export function isMuted() {
+  return muted;
+}
 let keepUtterance = null; // 크롬에서 읽는 도중 끝 알림이 사라지는 문제 방지용 참조
 
 export function canSpeak() {
@@ -176,7 +187,7 @@ export function createNarration(script, audioSrc, h = {}, { volume = 1 } = {}) {
     isPlaying: () => playing,
 
     play() {
-      if (playing) return;
+      if (playing || muted) return;
       if (current && current !== api) current.stop();
       current = api;
       playing = true;

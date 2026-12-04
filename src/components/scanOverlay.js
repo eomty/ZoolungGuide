@@ -1,6 +1,7 @@
 // QR 읽기 화면: 동행 화면 위에 덮는 판. 카메라는 아래층 것을 그대로 쓴다.
 import { startScan, stopScan } from '../qr.js';
-import { startCamera, isCameraOn } from '../camera.js';
+import { startCamera, stopCamera, isCameraOn } from '../camera.js';
+import { state } from '../state.js';
 import { parseCode, handleCheckpoint, checkpoints } from '../checkpoints.js';
 import { DEBUG, esc } from '../utils.js';
 
@@ -43,6 +44,8 @@ export function openScanOverlay(parent) {
     stopScan();
     el.remove();
     parent.classList.remove('scanning');
+    // 절전 모드에서 QR 읽으려고 잠깐 켠 카메라는 다시 끈다
+    if (state.powerSave) stopCamera();
   }
 
   // 인식 결과 처리. true를 돌려주면 읽기를 멈춤
