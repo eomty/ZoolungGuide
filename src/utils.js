@@ -3,6 +3,25 @@
 /** 주소에 ?debug=1 이 붙어 있으면 시연·테스트용 기능을 보여준다 */
 export const DEBUG = new URLSearchParams(location.search).get('debug') === '1';
 
+// 메신저·앱 안의 브라우저 표시 (네이버웍스, 카카오톡, 라인, 네이버 앱, 인스타그램 등)
+// "; wv)"는 안드로이드 앱 속 웹뷰 표시. 크롬 맞춤 탭에는 붙지 않는다.
+const IN_APP = /; wv\)|KAKAOTALK|NAVER\(inapp|NAVERWORKS|worksmobile|WORKS|Line\/|Instagram|FBAN|FBAV|DaumApps/i;
+
+/** 메신저 안 브라우저처럼 음성이 안 될 수 있는 곳에서 열렸는지 */
+export function isInAppBrowser() {
+  return IN_APP.test(navigator.userAgent) || !('speechSynthesis' in window);
+}
+
+export function isAndroid() {
+  return /Android/i.test(navigator.userAgent);
+}
+
+/** 지금 주소를 안드로이드 크롬으로 여는 링크 */
+export function chromeIntentUrl() {
+  const { host, pathname, search, hash } = location;
+  return `intent://${host}${pathname}${search}${hash}#Intent;scheme=https;package=com.android.chrome;end`;
+}
+
 /** HTML에 넣을 글자 이스케이프 */
 export function esc(text) {
   return String(text ?? '')

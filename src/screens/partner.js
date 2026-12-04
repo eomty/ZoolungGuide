@@ -6,7 +6,7 @@ import { go } from '../router.js';
 import { startCamera } from '../camera.js';
 import { keepScreenOn } from '../wakeLock.js';
 import { catSvg } from '../components/catArt.js';
-import { esc } from '../utils.js';
+import { esc, isInAppBrowser, isAndroid, chromeIntentUrl } from '../utils.js';
 
 const PAW = `
 <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor">
@@ -25,8 +25,21 @@ export default {
   render(root) {
     let selected = state.catId || cats[0].id; // 처음엔 쿠미가 골라져 있음 (목업 기준)
 
+    // 메신저 안 브라우저로 열렸으면 크롬으로 열도록 안내 (크롬·대여 태블릿에서는 안 보임)
+    const inApp = isInAppBrowser();
+    const banner = inApp
+      ? `<div class="inapp-banner" role="alert">
+           <div class="inapp-text">
+             <b>음성이 나오지 않을 수 있어요</b>
+             <span>크롬으로 열어 주세요 · ${esc(location.host + location.pathname)}</span>
+           </div>
+           ${isAndroid() ? `<a class="inapp-btn" href="${esc(chromeIntentUrl())}">크롬으로 열기</a>` : ''}
+         </div>`
+      : '';
+
     root.innerHTML = `
       <div class="page">
+        ${banner}
         <header class="brand-row">
           <div class="brand"><span class="brand-paw">${PAW}</span>주렁 가이드</div>
           <div class="pill">주렁주렁 ${esc(config.branchName)}</div>
