@@ -1,0 +1,9 @@
+{
+  "branchName": "영등포점",
+  "gaugeStartMinutes": 60,
+  "churuTotal": 4,
+  "churuBonusMinutes": 15,
+  "feedChargeMinutes": 15,
+  "programAlertMinutesBefore": null,
+  "_note": "모든 숫자는 임시값. programAlertMinutesBefore는 미정([N]분 전)이라 비워 둠"
+}

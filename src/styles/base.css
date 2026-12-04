@@ -1,0 +1,207 @@
+/* 공통 스타일: 색, 글꼴, 버튼, 화면 층 구조 */
+
+:root {
+  --green: #2f6b4f;
+  --green-soft: #e2eadd;
+  --bg: #f3f6ef;
+  --orange: #f08a3c;
+  --orange-soft: #fff4e8;
+  --text: #1d2a22;
+  --text-sub: #4d5c52;
+  --line: #e3e9de;
+  --white: #ffffff;
+
+  --font-title: 'Jua', 'Noto Sans KR', sans-serif;
+  --font-body: 'Noto Sans KR', sans-serif;
+
+  --radius: 24px;
+  --tap: 56px; /* 버튼 최소 높이 (아이용, 48px 이상) */
+  --pad: clamp(20px, 5vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(16px, 2.4vw, 20px);
+  line-height: 1.5;
+  /* 대여 태블릿용: 당겨서 새로고침·확대·길게 눌러 선택 막기 */
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+/* ───── 화면 층 구조 ───── */
+
+/* 아래층: 카메라 */
+#camera-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+#camera {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+body.camera-on #camera {
+  opacity: 1;
+}
+
+/* 카메라를 못 켤 때의 2D 배경 (목업의 실내 느낌) */
+#camera-fallback {
+  position: absolute;
+  inset: 0;
+}
+.fb-wall {
+  position: absolute;
+  inset: 0 0 42% 0;
+  background: #607b69;
+}
+.fb-floor {
+  position: absolute;
+  inset: 58% 0 0 0;
+  background: linear-gradient(160deg, #6f5f4d 0 30%, #7a6a58 30%);
+}
+.fb-window {
+  position: absolute;
+  left: 6%;
+  top: 30%;
+  width: 30%;
+  height: 11%;
+  border-radius: 16px;
+  background: #556d5d;
+}
+.fb-door {
+  position: absolute;
+  right: 6%;
+  top: 27%;
+  width: 27%;
+  height: 31%;
+  border-radius: 12px 12px 0 0;
+  background: #2e3a32;
+  box-shadow: inset 0 0 0 12px #2a332d;
+}
+
+/* 위층: 화면 내용 */
+#screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--bg); /* 화면 1·2는 카메라를 가린다 */
+}
+
+/* ───── 공통 요소 ───── */
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+}
+
+.btn {
+  min-height: var(--tap);
+  border-radius: 20px;
+  padding: 0 24px;
+  font-family: var(--font-title);
+  font-size: 1.4rem;
+  transition: transform 0.08s, opacity 0.2s;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+.btn-block {
+  display: block;
+  width: 100%;
+}
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+  min-height: 72px;
+}
+.btn-text {
+  color: var(--green);
+  font-size: 1.2rem;
+}
+
+.bubble {
+  background: var(--white);
+  border-radius: 28px;
+  padding: 18px 24px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+.bubble b {
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--text-sub);
+  font-size: 0.95rem;
+}
+
+/* 잠깐 뜨는 안내 */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22%;
+  z-index: 10;
+  transform: translate(-50%, 12px);
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: rgba(29, 42, 34, 0.9);
+  color: var(--white);
+  font-size: 1.05rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
