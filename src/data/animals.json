@@ -1,7 +1,7 @@
 [
   { "id": "duck", "name": "오리", "zone": "z01", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]", "audio": "audio/duck.mp3", "model": null },
   { "id": "stork", "name": "먹황새", "zone": "z02", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]", "feed": "f1" },
-  { "id": "turtle", "name": "거북이", "zone": "z03", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]", "model": "models/turtle.glb", "oftenSleeping": true },
+  { "id": "turtle", "name": "거북이", "zone": "z03", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]", "model": "models/turtle.glb", "oftenSleeping": true, "nickname": "[거북이 이름]" },
   { "id": "penguin", "name": "펭귄", "zone": "z04", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]" },
   { "id": "animal5", "name": "[동물 5]", "zone": "z05", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]" },
   { "id": "animal6", "name": "[동물 6]", "zone": "z06", "tags": ["[특징 1]", "[특징 2]"], "photo": null, "script": "[해설 대본]" }

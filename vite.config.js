@@ -10,6 +10,10 @@ export default defineConfig({
     host: true, // 같은 와이파이의 태블릿에서 접속 가능하게
     port: 5173,
   },
+  build: {
+    // model-viewer(3D)는 화면 5에서만 따로 불러오는 큰 파일이라 경고 기준을 올린다
+    chunkSizeWarningLimit: 1200,
+  },
   preview: {
     host: true,
     port: 4173,

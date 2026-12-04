@@ -38,9 +38,9 @@ export function stopVoice() {
   if (canSpeak()) speechSynthesis.cancel();
 }
 
-/** 짧은 안내 한 번 읽기 (TTS) */
-export function say(text) {
-  const n = createNarration(text, null);
+/** 짧은 안내 한 번 읽기 (TTS). volume: 0~1 (동물 근처에서는 작게) */
+export function say(text, { volume = 1 } = {}) {
+  const n = createNarration(text, null, {}, { volume });
   n.play();
   return n;
 }
@@ -53,8 +53,9 @@ export function say(text) {
  *   onState({ playing, mode })  mode: 'mp3' | 'tts' | 'none'
  *   onSentence(i)               지금 읽는 문장 번호 (-1이면 끝)
  *   onProgress(ratio, sec, totalSec)
+ * @param {{ volume?: number }} opts volume: 0~1
  */
-export function createNarration(script, audioSrc, h = {}) {
+export function createNarration(script, audioSrc, h = {}, { volume = 1 } = {}) {
   const sentences = splitSentences(script);
   const lengths = sentences.map((s) => s.length);
   const totalChars = lengths.reduce((a, b) => a + b, 0) || 1;
@@ -100,6 +101,7 @@ export function createNarration(script, audioSrc, h = {}) {
   function setupAudio() {
     audio = new Audio(audioSrc);
     audio.preload = 'auto';
+    audio.volume = volume;
     audio.addEventListener('error', () => {
       // 파일이 없거나 재생 불가 → TTS로 바꾼다
       if (mode !== 'mp3') return;
@@ -142,6 +144,7 @@ export function createNarration(script, audioSrc, h = {}) {
       if (v) u.voice = v;
       u.rate = config.ttsRate ?? 1;
       u.pitch = config.ttsPitch ?? 1;
+      u.volume = volume;
       u.onend = () => speakOne(k + 1);
       u.onerror = (e) => {
         if (my !== token || e.error === 'interrupted' || e.error === 'canceled') return;

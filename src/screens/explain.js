@@ -1,5 +1,5 @@
 // 화면 4: 동물 해설 (들어오면 해설을 자동으로 읽고, 지금 읽는 문장을 자막처럼 강조)
-// "AR로 깨우기"는 단계 5에서 붙인다.
+// 자주 자는 동물은 "AR로 깨우기"로 화면 5에 간다.
 import animals from '../data/animals.json';
 import cats from '../data/cats.json';
 import { state } from '../state.js';
@@ -7,7 +7,6 @@ import { go } from '../router.js';
 import { zoneName } from '../checkpoints.js';
 import { catSvg } from '../components/catArt.js';
 import { bubble } from '../components/bubble.js';
-import { toast } from '../components/toast.js';
 import { audioBar } from '../components/audioBar.js';
 import { createNarration } from '../voice.js';
 import { esc } from '../utils.js';
@@ -96,7 +95,7 @@ export default {
     root.querySelector('[data-action="next"]').addEventListener('click', () => go('home'));
     root
       .querySelector('[data-action="ar"]')
-      ?.addEventListener('click', () => toast('준비 중이에요'));
+      ?.addEventListener('click', () => go('ar', { animalId: animal.id }));
 
     // 화면이 뜨고 잠시 뒤 자동으로 읽기 시작
     const autoTimer = setTimeout(() => narration.play(), 400);

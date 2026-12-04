@@ -18,11 +18,13 @@ import home from './screens/home.js';
 import explain from './screens/explain.js';
 import meal from './screens/meal.js';
 import churu from './screens/churu.js';
+import ar from './screens/ar.js';
 
 register('partner', partner); // 화면 1
 register('pickAnimals', pickAnimals); // 화면 2
 register('home', home); // 화면 3
 register('explain', explain); // 화면 4
+register('ar', ar); // 화면 5 (5-1 포함)
 register('meal', meal); // 화면 6
 register('churu', churu); // 화면 7
 
