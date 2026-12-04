@@ -54,7 +54,7 @@ const toLinear = (c) => new THREE.Color(c).convertSRGBToLinear();
 const bins = [];
 let offset = 0;
 const gltf = {
-  asset: { version: '2.0', generator: 'jureong-guide make-turtle.js' },
+  asset: { version: '2.0', generator: 'zoolung-guide make-turtle.js' },
   scene: 0,
   scenes: [{ nodes: [0] }],
   nodes: [{ name: 'turtle', children: [] }],

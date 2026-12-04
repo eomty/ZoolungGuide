@@ -1,4 +1,4 @@
-# GitHub Pages 자동 배포: main 브랜치에 push하면 빌드해서 https://eomty.github.io/JureongGuide/ 에 올린다.
+# GitHub Pages 자동 배포: main 브랜치에 push하면 빌드해서 https://eomty.github.io/ZoolungGuide/ 에 올린다.
 name: GitHub Pages 배포
 
 on:

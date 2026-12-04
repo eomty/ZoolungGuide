@@ -20,8 +20,8 @@ CLAUDE.md와 docs/SPEC.md, docs/mockups 화면 이미지를 먼저 읽어줘.
 
 ## 배포 주소와 다른 PC
 
-- 배포 주소: https://eomty.github.io/JureongGuide/ (리허설용: 주소 끝에 `?debug=1`). `main`에 push하면 자동으로 다시 배포됩니다.
-- 다른 PC에서 처음: `cd /d C:\ && git clone https://github.com/eomty/JureongGuide.git jureong-guide && cd /d C:\jureong-guide && npm install && claude`
+- 배포 주소: https://eomty.github.io/ZoolungGuide/ (리허설용: 주소 끝에 `?debug=1`). `main`에 push하면 자동으로 다시 배포됩니다.
+- 다른 PC에서 처음: `cd /d C:\ && git clone https://github.com/eomty/ZoolungGuide.git jureong-guide && cd /d C:\jureong-guide && npm install && claude`
 - 다른 PC에서 이어서: `cd /d C:\jureong-guide && git pull && npm install && npm run dev`
 
 ## 3. 이후 진행
