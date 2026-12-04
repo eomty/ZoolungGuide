@@ -39,12 +39,14 @@ export function handleCheckpoint(cp) {
       go('explain', { animalId: cp.id });
       break;
     case 'zone':
+      go('home'); // 위치가 바뀌었으니 길 안내(화살표·말풍선)를 다시 그린다
       toast(`${zoneName(cp.zone)} 도착!`);
       break;
     case 'churu':
     case 'feed':
     case 'meal':
       // 츄르 충전·게이지 정지 규칙은 단계 4에서 붙인다
+      go('home');
       toast(`${cp.label} 확인! (기능은 준비 중이에요)`);
       break;
   }

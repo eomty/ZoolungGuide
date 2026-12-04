@@ -735,3 +735,175 @@
     font-size: 1.2rem;
   }
 }
+
+/* ───── 단계 3: 길 안내 (화살표·가루·목적지 칩·안전 문구) ───── */
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.stage-bubble,
+.stage-cat {
+  position: relative;
+  z-index: 1;
+}
+.stage-arrow {
+  position: absolute;
+  right: 4%;
+  bottom: 64px;
+  z-index: 1;
+  width: clamp(120px, 30vw, 230px);
+  animation: arrow-bob 1.6s ease-in-out infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.25));
+}
+.nav-arrow {
+  width: 100%;
+  height: auto;
+  transition: transform 0.3s;
+}
+/* 기본 그림은 오른쪽 위로 휘는 화살표 (목업). 방향별로 돌린다 */
+.nav-arrow.dir-right {
+  transform: rotate(10deg);
+}
+.nav-arrow.dir-forward {
+  transform: rotate(-38deg);
+}
+.nav-arrow.dir-left {
+  transform: scaleX(-1) rotate(10deg);
+}
+.nav-arrow.dir-back {
+  transform: rotate(142deg);
+}
+@keyframes arrow-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+.dest-chip {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  z-index: 1;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+.safety-note {
+  align-self: flex-start;
+  margin-bottom: 14px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(29, 42, 34, 0.75);
+  color: var(--white);
+  font-size: 1rem;
+}
+/* 목적지 구역에 도착하면 체크포인트 버튼을 눈에 띄게 */
+.scan-btn.pulse {
+  animation: scan-pulse 1.2s ease-in-out infinite;
+}
+@keyframes scan-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(240, 138, 60, 0.7);
+    scale: 1;
+  }
+  50% {
+    box-shadow: 0 0 0 16px rgba(240, 138, 60, 0);
+    scale: 1.06;
+  }
+}
+
+/* ───── 단계 3: 해설 자막과 재생 바 (화면 4) ───── */
+.subtitle {
+  margin: 0;
+}
+.sub {
+  transition: color 0.2s;
+}
+/* 읽는 중에는 지금 문장만 진하게 */
+.subtitle.reading .sub {
+  color: #9aa79e;
+}
+.subtitle.reading .sub.active {
+  color: var(--text);
+  font-weight: 700;
+}
+.audio {
+  margin-top: 16px;
+}
+.audio-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.audio-play {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  display: grid;
+  place-items: center;
+}
+.audio-play svg {
+  width: 30px;
+  height: 30px;
+}
+.audio-play:disabled {
+  opacity: 0.4;
+}
+.audio-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--green-soft);
+  overflow: hidden;
+}
+.audio-fill {
+  width: 0;
+  height: 100%;
+  background: var(--green);
+  transition: width 0.2s linear;
+}
+.audio-time {
+  flex: none;
+  min-width: 3em;
+  text-align: right;
+  color: var(--text-sub);
+}
+.audio-note {
+  margin-top: 10px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 480px) {
+  .stage-arrow {
+    width: 120px;
+    bottom: 52px;
+  }
+  .dest-chip {
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+  .safety-note {
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    padding: 6px 16px;
+  }
+  .audio-play {
+    width: 56px;
+    height: 56px;
+  }
+}

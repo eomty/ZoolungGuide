@@ -28,6 +28,32 @@ export function hasBatchim(word) {
   return false;
 }
 
+/** '로/으로': 받침이 없거나 ㄹ 받침이면 '로' (통로로, 나무문으로) */
+export function roOrEuro(word) {
+  const chars = [...String(word)];
+  for (let i = chars.length - 1; i >= 0; i--) {
+    const code = chars[i].charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) {
+      const jong = (code - 0xac00) % 28;
+      return jong === 0 || jong === 8 ? '로' : '으로';
+    }
+    // 숫자: 영·삼·육만 ㄹ 아닌 받침 (일·칠·팔은 ㄹ 받침이라 '로')
+    if (chars[i] >= '0' && chars[i] <= '9') return '036'.includes(chars[i]) ? '으로' : '로';
+  }
+  return '로';
+}
+
+/** 말풍선 HTML → 소리로 읽을 글자 (태그 제거) */
+export function htmlToText(html) {
+  return String(html).replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+}
+
+/** 초 → "0:12" */
+export function formatTime(sec) {
+  const s = Math.max(0, Math.round(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 /** 조사 붙이기: josa('쿠미', '와', '과') → '쿠미와' */
 export function josa(word, noBatchim, withBatchim) {
   return word + (hasBatchim(word) ? withBatchim : noBatchim);
