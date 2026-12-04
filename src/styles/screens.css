@@ -360,3 +360,150 @@
 .chip-btn:active {
   transform: scale(0.97);
 }
+
+/* ───── 좁은 화면 (폰 테스트용, 폭 480px 이하) ─────
+   태블릿 기준 레이아웃은 그대로 두고, 폰에서 빽빽한 부분만 줄인다. */
+@media (max-width: 480px) {
+  :root {
+    --pad: 16px;
+  }
+
+  /* 화면 1 */
+  .brand {
+    font-size: 1.4rem;
+  }
+  .pill {
+    font-size: 0.85rem;
+    padding: 4px 12px;
+  }
+  .title {
+    margin: 20px 0 10px;
+    font-size: 1.75rem;
+  }
+  .lead {
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+  }
+  .cat-list {
+    gap: 12px;
+  }
+  .cat-card {
+    gap: 14px;
+    padding: 14px 16px;
+  }
+  .cat-avatar {
+    width: 68px;
+  }
+  .cat-name {
+    font-size: 1.3rem;
+  }
+  .cat-tagline,
+  .cat-desc {
+    font-size: 0.92rem;
+  }
+  .cat-check {
+    width: 34px;
+  }
+  .page-bottom {
+    padding-top: 20px;
+  }
+  .btn-primary {
+    min-height: 64px;
+    font-size: 1.25rem;
+  }
+
+  /* 화면 2 */
+  .cat-talk-art {
+    width: 68px;
+  }
+  .cat-talk .bubble {
+    padding: 14px 18px;
+    font-size: 1rem;
+  }
+  .section-head {
+    margin: 22px 0 14px;
+  }
+  .section-title {
+    font-size: 1.4rem;
+  }
+  .animal-grid {
+    gap: 12px;
+  }
+  .animal-btn {
+    min-height: 76px;
+    font-size: 1.3rem;
+  }
+
+  /* 화면 3 */
+  .home {
+    padding-top: calc(12px + env(safe-area-inset-top));
+  }
+  .top-bar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+  .top-bar-text {
+    min-width: 0;
+  }
+  .top-bar-sub {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top-bar-title {
+    font-size: 1.3rem;
+  }
+  .gauge {
+    width: 38%;
+  }
+  .gauge-label {
+    font-size: 0.9rem;
+  }
+  .gauge-track {
+    height: 12px;
+  }
+  .stage-bubble {
+    max-width: 88%;
+    margin-left: 0;
+  }
+  .stage-bubble .bubble {
+    padding: 14px 18px;
+    font-size: 1.1rem;
+  }
+  .stage-cat {
+    width: 170px;
+    margin: 28px 0 0 8%;
+  }
+  .quick-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .chip-btn {
+    flex: 1 1 auto;
+    padding: 0 10px;
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+  .bottom-bar {
+    gap: 10px;
+  }
+  .side-btn {
+    min-height: 84px;
+    font-size: 0.95rem;
+  }
+  .side-btn svg {
+    width: 26px;
+    height: 26px;
+  }
+  .scan-btn {
+    width: 112px;
+    border-width: 6px;
+    font-size: 0.95rem;
+  }
+  .scan-btn svg {
+    width: 34px;
+    height: 34px;
+  }
+}
