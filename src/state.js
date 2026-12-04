@@ -14,7 +14,11 @@ function initialState() {
     churuFound: 0, // 찾은 숨은 츄르 개수
     foundChuru: [], // 찾은 숨은 츄르 id (같은 츄르는 한 번만)
     feedCharged: false, // 먹이 판매대 충전 사용 여부 (1회)
-    target: null, // 임시 목적지 { type: 'churu' | 'feed', id } (없으면 다음 동물)
+    target: null, // 임시 목적지 { type: 'churu' | 'feed' | 'program' | 'exit', id } (없으면 다음 동물)
+    alerted: [], // "가볼래!"를 누른 체험 id (같은 체험은 한 번만 알림)
+    announced: [], // 소리 내어 알린 체험 id
+    homeEnteredAt: null, // 동행 화면에 처음 들어온 시각 (디버그 시연 알림용)
+    demoProgramStart: null, // 디버그 시연용 체험 시작 시각
     startedAt: null, // 출발 시각 (작별 화면의 "함께한 시간"용)
   };
 }

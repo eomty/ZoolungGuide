@@ -7,6 +7,7 @@ import { state } from './state.js';
 import { go } from './router.js';
 import { distance } from './route.js';
 import { addMinutes } from './gauge.js';
+import { programById } from './programs.js';
 import { toast } from './components/toast.js';
 
 const PATTERN = /^JG:(zone|animal|churu|feed|meal):([\w-]+)$/;
@@ -61,10 +62,14 @@ export function handleCheckpoint(cp) {
       go('explain', { animalId: cp.id });
       break;
 
-    case 'zone':
+    case 'zone': {
+      // 체험 장소로 가는 중이었고 그 구역에 왔으면 목적지 해제
+      const program = state.target?.type === 'program' ? programById(state.target.id) : null;
+      if (program && program.zone === cp.zone) state.target = null;
       go('home'); // 위치가 바뀌었으니 길 안내(화살표·말풍선)를 다시 그린다
-      toast(`${zoneName(cp.zone)} 도착!`);
+      toast(program && program.zone === cp.zone ? `${program.place} 도착!` : `${zoneName(cp.zone)} 도착!`);
       break;
+    }
 
     case 'churu':
       // 같은 츄르는 한 번만 인정

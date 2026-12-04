@@ -15,3 +15,9 @@ export function toast(message, ms = 1800) {
   clearTimeout(timer);
   timer = setTimeout(() => el.classList.remove('show'), ms);
 }
+
+/** 떠 있는 안내 바로 숨기기 (화면이 바뀔 때) */
+export function hideToast() {
+  clearTimeout(timer);
+  document.getElementById('toast')?.classList.remove('show');
+}

@@ -1407,3 +1407,218 @@
     border-width: 6px;
   }
 }
+
+/* ───── 단계 6: 체험 알림 카드 (동행 화면 위쪽) ───── */
+.home-alert:not(:empty) {
+  margin-top: 14px;
+}
+.program-alert {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px 14px 20px;
+  border-radius: 24px;
+  border: 2px solid #f3cfa5;
+  background: var(--orange-soft);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  animation: alert-in 0.4s ease-out;
+}
+@keyframes alert-in {
+  from {
+    transform: translateY(-12px);
+    opacity: 0;
+  }
+}
+.program-bell {
+  flex: none;
+  color: #c4621c;
+}
+.program-bell svg {
+  width: 32px;
+  height: 32px;
+}
+.program-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.05rem;
+}
+.program-sub {
+  color: var(--text-sub);
+}
+.program-go {
+  flex: none;
+  min-height: 64px;
+  padding: 0 22px;
+  border-radius: 18px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+}
+
+/* ───── 화면 8: 작별·반납 ───── */
+.bye-page {
+  align-items: center;
+  text-align: center;
+}
+.bye-cat {
+  width: clamp(110px, 20vw, 150px);
+  margin-top: 8px;
+}
+.waving {
+  transform-origin: 50% 90%;
+  animation: wave 1.4s ease-in-out infinite;
+}
+@keyframes wave {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.bye-title {
+  margin: 16px 0 8px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 5.5vw, 2.4rem);
+}
+.bye-lead {
+  margin: 0 0 20px;
+  color: var(--text-sub);
+  font-size: 1.1rem;
+}
+.bye-stats {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.stat {
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat b {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 1.8rem;
+}
+.stat span {
+  color: var(--text-sub);
+}
+.reward {
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px 24px;
+  border-radius: 24px;
+  border: 2px solid #f3cfa5;
+  background: var(--orange-soft);
+  text-align: left;
+}
+.reward-title {
+  color: #c4621c;
+  font-weight: 700;
+}
+.reward.muted {
+  border-color: var(--line);
+  background: var(--white);
+  color: var(--text-sub);
+}
+.reward.muted .reward-title {
+  color: var(--text-sub);
+}
+.rating {
+  width: 100%;
+  margin-top: 16px;
+  padding: 18px 24px;
+  text-align: left;
+}
+.rating-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+.rating-btn {
+  min-height: 64px;
+  border-radius: 16px;
+  border: 2px solid #d3dccf;
+  font-size: 1.3rem;
+}
+.rating-btn.selected {
+  border: 3px solid var(--green);
+  background: var(--green-soft);
+  font-weight: 700;
+}
+.rating-thanks {
+  min-height: 1.5em;
+  margin-top: 10px;
+  color: var(--green);
+  font-weight: 700;
+}
+.bye-page .page-bottom {
+  width: 100%;
+}
+.return-note {
+  padding: 14px 20px;
+  border-radius: 20px;
+  background: var(--green-soft);
+  color: var(--text-sub);
+}
+.staff-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  touch-action: none;
+}
+.staff-fill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--green-soft);
+}
+.staff-btn.holding .staff-fill {
+  width: 100%;
+  transition: width 2s linear;
+}
+.staff-label {
+  position: relative;
+}
+
+@media (max-width: 480px) {
+  .program-alert {
+    gap: 10px;
+    padding: 10px 10px 10px 14px;
+  }
+  .program-bell svg {
+    width: 26px;
+    height: 26px;
+  }
+  .program-text {
+    font-size: 0.92rem;
+  }
+  .program-go {
+    min-height: 56px;
+    padding: 0 14px;
+    font-size: 1.1rem;
+  }
+  .bye-lead {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .stat {
+    padding: 12px 4px;
+  }
+  .stat b {
+    font-size: 1.4rem;
+  }
+  .stat span {
+    font-size: 0.85rem;
+  }
+  .rating-btn {
+    min-height: 52px;
+  }
+}

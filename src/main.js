@@ -19,6 +19,7 @@ import explain from './screens/explain.js';
 import meal from './screens/meal.js';
 import churu from './screens/churu.js';
 import ar from './screens/ar.js';
+import bye from './screens/bye.js';
 
 register('partner', partner); // 화면 1
 register('pickAnimals', pickAnimals); // 화면 2
@@ -27,6 +28,7 @@ register('explain', explain); // 화면 4
 register('ar', ar); // 화면 5 (5-1 포함)
 register('meal', meal); // 화면 6
 register('churu', churu); // 화면 7
+register('bye', bye); // 화면 8
 
 // 츄르 게이지가 0이 되면: 동행 화면이면 바로 화면 7로.
 // 다른 화면(해설 등)이면 동행 화면으로 돌아올 때 보여준다 (home.js)

@@ -1,15 +1,19 @@
 {
   "branchName": "영등포점",
   "startZone": "z01",
+  "counterZone": "z01",
+  "goodsShopPlace": "[굿즈샵 위치]",
   "gaugeStartMinutes": 60,
   "churuTotal": 4,
   "churuBonusMinutes": 15,
   "feedChargeMinutes": 15,
   "debugSpeed": 60,
-  "programAlertMinutesBefore": null,
+  "programAlertMinutesBefore": 10,
+  "debugProgramDelaySec": 30,
   "ttsRate": 1,
   "ttsPitch": 1.15,
   "restPlace": "[쉴 곳 위치]",
   "toiletPlace": "[화장실 위치]",
-  "_note": "모든 숫자는 임시값. startZone(입구 구역)은 미정이라 z01로 둠. programAlertMinutesBefore는 미정([N]분 전)이라 비워 둠. zones.json의 arrow는 z01·z02 외에는 임시값. checkpoints.json의 츄르·먹이 판매대·식사 구역 zone은 임시값. debugSpeed: ?debug=1일 때 시간 배속(60 = 1분이 1초)"
+  "rewardText": "루프캣미 할인 쿠폰 · 고양이 디지털 포토카드",
+  "_note": "모든 숫자는 임시값. startZone(입구 구역)·counterZone(카운터 구역)은 미정이라 z01로 둠. programAlertMinutesBefore(체험 몇 분 전 알림)는 미정이라 임시 10. rewardText는 임시안. zones.json의 arrow는 z01·z02 외에는 임시값. checkpoints.json의 츄르·먹이 판매대·식사 구역 zone, programs.json의 zone은 임시값. debugSpeed: ?debug=1일 때 시간 배속(60 = 1분이 1초). debugProgramDelaySec: ?debug=1일 때 동행 화면에 들어오고 이 초 뒤에 시연용 체험 알림"
 }
