@@ -1,0 +1,41 @@
+# 줄바꿈: bat/cmd 는 항상 CRLF, sh 는 항상 LF
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+*.vbs   text eol=crlf
+*.sh    text eol=lf
+
+# git 이 합칠 수 없는 파일: 충돌 나면 어느 쪽을 남길지 사장님께 묻는다
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.jpe binary
+*.webp binary
+*.gif binary
+*.heic binary
+*.psd binary
+*.ai binary
+*.mp3 binary
+*.wav binary
+*.m4a binary
+*.ttf binary
+*.otf binary
+*.woff binary
+*.woff2 binary
+*.pdf binary
+*.zip binary
+*.xlsx binary
+*.xls binary
+*.docx binary
+*.pptx binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.exe binary
+*.dll binary
+*.bin binary
+*.param binary
+*.mind binary
+*.fset binary
+*.fset3 binary
+*.iset binary

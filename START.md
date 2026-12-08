@@ -3,13 +3,12 @@
 ## 1. 압축 풀고 Claude Code 열기 (cmd에 한 번에 붙여넣기)
 
 ```
-cd /d D:\다운로드
-tar -xf jureong-guide-start.zip -C C:\
-cd /d C:\jureong-guide
+cd /d %USERPROFILE%\Downloads
+tar -xf jureong-guide-start.zip -C C:\Projects
+cd /d C:\Projects\jureong-guide
 claude
 ```
 
-다른 PC라면 첫 줄을 `cd /d C:\Users\user\Downloads`로 바꾸세요.
 
 ## 2. Claude Code에 처음 보낼 메시지
 
@@ -21,8 +20,8 @@ CLAUDE.md와 docs/SPEC.md, docs/mockups 화면 이미지를 먼저 읽어줘.
 ## 배포 주소와 다른 PC
 
 - 배포 주소: https://eomty.github.io/ZoolungGuide/ (리허설용: 주소 끝에 `?debug=1`). `main`에 push하면 자동으로 다시 배포됩니다.
-- 다른 PC에서 처음: `cd /d C:\ && git clone https://github.com/eomty/ZoolungGuide.git jureong-guide && cd /d C:\jureong-guide && npm install && claude`
-- 다른 PC에서 이어서: `cd /d C:\jureong-guide && git pull && npm install && npm run dev`
+- 다른 PC에서 처음: `cd /d C:\Projects && git clone https://github.com/eomty/ZoolungGuide.git jureong-guide && cd /d C:\Projects\jureong-guide && npm install && claude`
+- 다른 PC에서 이어서: `cd /d C:\Projects\jureong-guide && git pull && npm install && npm run dev`
 
 ## 3. 이후 진행
 
